@@ -28,6 +28,10 @@
                 "name": {
                     "type": "string"
                 },
+                "readonly": {
+                    "description": "Whether the attribute is read-only.",
+                    "type": "boolean"
+                },
                 "summary": {
                     "description": "A markdown summary suitable for display in a listing.",
                     "type": "string"
