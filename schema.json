@@ -372,6 +372,10 @@
                     },
                     "type": "array"
                 },
+                "formAssociated": {
+                    "description": "Distinguishes a form-associated custom element\nfrom a plain custom element. Form-associated custom\nelements can submit their values in a form when\nthey have a `name` attribute.",
+                    "type": "boolean"
+                },
                 "kind": {
                     "enum": [
                         "class"
@@ -521,6 +525,10 @@
                         "$ref": "#/definitions/Event"
                     },
                     "type": "array"
+                },
+                "formAssociated": {
+                    "description": "Distinguishes a form-associated custom element\nfrom a plain custom element. Form-associated custom\nelements can submit their values in a form when\nthey have a `name` attribute.",
+                    "type": "boolean"
                 },
                 "kind": {
                     "enum": [
