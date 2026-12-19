@@ -155,13 +155,24 @@ export interface CustomElementExport {
   deprecated?: boolean | string;
 }
 
+/**
+ * @discriminator customElement
+ */
+type ClassLikeDeclaration = ClassDeclaration | CustomElementDeclaration;
+
+/**
+ * @discriminator customElement
+ */
+type MixinLikeDeclaration = MixinDeclaration | CustomElementMixinDeclaration;
+
+/**
+ * @discriminator kind
+ */
 export type Declaration =
-  | ClassDeclaration
   | FunctionDeclaration
-  | MixinDeclaration
   | VariableDeclaration
-  | CustomElementDeclaration
-  | CustomElementMixinDeclaration;
+  | MixinLikeDeclaration
+  | ClassLikeDeclaration;
 
 /**
  * A reference to an export of a module.
@@ -216,7 +227,9 @@ export interface SourceReference {
 // Schema output.
 export interface CustomElementDeclaration
   extends ClassDeclaration,
-    CustomElement {}
+    CustomElement {
+  members?: Array<CustomElementClassMember>;
+}
 
 /**
  * The additional fields that a custom element adds to classes and mixins.
@@ -556,6 +569,13 @@ export interface ClassDeclaration extends ClassLike {
 
 export type ClassMember = ClassField | ClassMethod;
 
+type CustomElementFieldMember = CustomElementField | ClassField;
+
+/**
+ * @discriminator kind
+ */
+type CustomElementClassMember = CustomElementFieldMember | ClassMethod;
+
 /**
  * The common interface of variables, class fields, and function
  * parameters.
@@ -688,7 +708,9 @@ export interface MixinDeclaration extends ClassLike, FunctionLike {
 // Schema output.
 export interface CustomElementMixinDeclaration
   extends MixinDeclaration,
-    CustomElement {}
+    CustomElement {
+  members?: Array<CustomElementClassMember>;
+}
 
 export interface VariableDeclaration extends PropertyLike {
   kind: 'variable';

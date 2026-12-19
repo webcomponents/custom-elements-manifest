@@ -1,7 +1,15 @@
 {
+  // "nodenext" (rather than the historical "esnext"/"node" pair) because
+  // the TypeScript 7 compiler bundled with ts-json-schema-generator
+  // rejects the removed "node10" resolution when it reads this config.
+  // Fully modernizing the TypeScript toolchain (newer tsc, node: import
+  // specifiers, current @types/node) is deferred to a separate PR; this
+  // is the minimal change that both compilers accept.
+  // Tradeoff analyzed with GLM 5.3/Claude Code; @bennypowers reviewed.
   "compilerOptions": {
     "target": "es2017",
-    "module": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "lib": ["es2017"],
     "declaration": true,
     "declarationMap": true,
@@ -13,7 +21,6 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "node",
   },
   "include": ["schema.d.ts", "src/**/*.ts"],
   "exclude": []
