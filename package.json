@@ -8,7 +8,7 @@
     "format": "prettier schema.d.ts src/**/*.ts --write",
     "build": "npm run build:ts && npm run build:schema",
     "build:ts": "tsc",
-    "build:schema": "ts-json-schema-generator --path schema.d.ts --tsconfig tsconfig.schema.json -o schema.json --type Package",
+    "build:schema": "ts-json-schema-generator --path schema.d.ts -o schema.json --type Package",
     "test": "node ./test/schema_test.js",
     "prepublishOnly": "npm run build"
   },
