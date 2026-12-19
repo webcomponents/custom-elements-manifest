@@ -150,6 +150,51 @@
       ],
       "type": "object"
     },
+    "ClassLikeDeclaration": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "customElement": {
+                "const": true,
+                "description": "Distinguishes a regular JavaScript class from a custom element class",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "customElement"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/CustomElementDeclaration"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "customElement": {}
+              },
+              "required": [
+                "customElement"
+              ]
+            }
+          },
+          "then": {
+            "$ref": "#/definitions/ClassDeclaration"
+          }
+        }
+      ],
+      "properties": {
+        "customElement": {
+          "enum": [
+            true
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
     "ClassMember": {
       "anyOf": [
         {
@@ -319,6 +364,48 @@
       ],
       "type": "object"
     },
+    "CustomElementClassMember": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "field",
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/definitions/CustomElementFieldMember"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "method",
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/definitions/ClassMethod"
+          }
+        }
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "field",
+            "method"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
     "CustomElementDeclaration": {
       "additionalProperties": false,
       "description": "A description of a custom element class.\n\nCustom elements are JavaScript classes, so this extends from `ClassDeclaration` and adds custom-element-specific features like attributes, events, and slots.\n\nNote that `tagName` in this interface is optional. Tag names are not neccessarily part of a custom element class, but belong to the definition (often called the \"registration\") or the `customElements.define()` call.\n\nBecause classes and tag names can only be registered once, there's a one-to-one relationship between classes and tag names. For ease of use, we allow the tag name here.\n\nSome packages define and register custom elements in separate modules. In these cases one `Module` should contain the `CustomElement` without a tagName, and another `Module` should contain the `CustomElementExport`.",
@@ -383,17 +470,7 @@
         },
         "members": {
           "items": {
-            "anyOf": [
-              {
-                "$ref": "#/definitions/ClassMethod"
-              },
-              {
-                "$ref": "#/definitions/CustomElementField"
-              },
-              {
-                "$ref": "#/definitions/ClassField"
-              }
-            ]
+            "$ref": "#/definitions/CustomElementClassMember"
           },
           "type": "array"
         },
@@ -531,6 +608,17 @@
       ],
       "type": "object"
     },
+    "CustomElementFieldMember": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/CustomElementField"
+        },
+        {
+          "$ref": "#/definitions/ClassField"
+        }
+      ],
+      "description": "The `kind` of both field types is `\"field\"`, so they cannot be discriminated; a plain `anyOf` here means that any invalid field (for example a non-string `attribute`) fails against every branch."
+    },
     "CustomElementMixinDeclaration": {
       "additionalProperties": false,
       "description": "A class mixin that also adds custom element related properties.",
@@ -595,17 +683,7 @@
         },
         "members": {
           "items": {
-            "anyOf": [
-              {
-                "$ref": "#/definitions/ClassMethod"
-              },
-              {
-                "$ref": "#/definitions/CustomElementField"
-              },
-              {
-                "$ref": "#/definitions/ClassField"
-              }
-            ]
+            "$ref": "#/definitions/CustomElementClassMember"
           },
           "type": "array"
         },
@@ -702,102 +780,28 @@
         },
         {
           "if": {
-            "allOf": [
-              {
-                "properties": {
-                  "kind": {
-                    "const": "mixin",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              {
-                "not": {
-                  "properties": {
-                    "customElement": {}
-                  },
-                  "required": [
-                    "customElement"
-                  ]
-                }
-              }
-            ]
-          },
-          "then": {
-            "$ref": "#/definitions/MixinDeclaration"
-          }
-        },
-        {
-          "if": {
             "properties": {
-              "customElement": {
-                "const": true
-              },
               "kind": {
                 "const": "mixin",
                 "type": "string"
               }
-            },
-            "required": [
-              "kind",
-              "customElement"
-            ]
+            }
           },
           "then": {
-            "$ref": "#/definitions/CustomElementMixinDeclaration"
-          }
-        },
-        {
-          "if": {
-            "allOf": [
-              {
-                "properties": {
-                  "kind": {
-                    "const": "class",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind"
-                ]
-              },
-              {
-                "not": {
-                  "properties": {
-                    "customElement": {}
-                  },
-                  "required": [
-                    "customElement"
-                  ]
-                }
-              }
-            ]
-          },
-          "then": {
-            "$ref": "#/definitions/ClassDeclaration"
+            "$ref": "#/definitions/MixinLikeDeclaration"
           }
         },
         {
           "if": {
             "properties": {
-              "customElement": {
-                "const": true
-              },
               "kind": {
                 "const": "class",
                 "type": "string"
               }
-            },
-            "required": [
-              "kind",
-              "customElement"
-            ]
+            }
           },
           "then": {
-            "$ref": "#/definitions/CustomElementDeclaration"
+            "$ref": "#/definitions/ClassLikeDeclaration"
           }
         }
       ],
@@ -1090,6 +1094,51 @@
         "kind",
         "name"
       ],
+      "type": "object"
+    },
+    "MixinLikeDeclaration": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "customElement": {
+                "const": true,
+                "description": "Distinguishes a regular JavaScript class from a custom element class",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "customElement"
+            ]
+          },
+          "then": {
+            "$ref": "#/definitions/CustomElementMixinDeclaration"
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "customElement": {}
+              },
+              "required": [
+                "customElement"
+              ]
+            }
+          },
+          "then": {
+            "$ref": "#/definitions/MixinDeclaration"
+          }
+        }
+      ],
+      "properties": {
+        "customElement": {
+          "enum": [
+            true
+          ]
+        }
+      },
+      "required": [],
       "type": "object"
     },
     "Module": {

@@ -156,15 +156,25 @@ export interface CustomElementExport {
 }
 
 /**
+ * @discriminator customElement
+ */
+export type ClassLikeDeclaration = ClassDeclaration | CustomElementDeclaration;
+
+/**
+ * @discriminator customElement
+ */
+export type MixinLikeDeclaration =
+  | MixinDeclaration
+  | CustomElementMixinDeclaration;
+
+/**
  * @discriminator kind
  */
 export type Declaration =
   | FunctionDeclaration
   | VariableDeclaration
-  | /** @discriminator customElement */(MixinDeclaration
-  | CustomElementMixinDeclaration)
-  | /** @discriminator customElement */(ClassDeclaration
-  | CustomElementDeclaration)
+  | MixinLikeDeclaration
+  | ClassLikeDeclaration;
 
 /**
  * A reference to an export of a module.
@@ -220,14 +230,7 @@ export interface SourceReference {
 export interface CustomElementDeclaration
   extends ClassDeclaration,
     CustomElement {
-  members?: Array<
-  | ClassMethod
-  | /** @discriminator attribute */
-    (
-       CustomElementField
-     | ClassField
-    )
-  >;
+  members?: Array<CustomElementClassMember>;
 }
 
 /**
@@ -569,6 +572,18 @@ export interface ClassDeclaration extends ClassLike {
 export type ClassMember = ClassField | ClassMethod;
 
 /**
+ * The `kind` of both field types is `"field"`, so they cannot be
+ * discriminated; a plain `anyOf` here means that any invalid field
+ * (for example a non-string `attribute`) fails against every branch.
+ */
+export type CustomElementFieldMember = CustomElementField | ClassField;
+
+/**
+ * @discriminator kind
+ */
+export type CustomElementClassMember = CustomElementFieldMember | ClassMethod;
+
+/**
  * The common interface of variables, class fields, and function
  * parameters.
  */
@@ -701,14 +716,7 @@ export interface MixinDeclaration extends ClassLike, FunctionLike {
 export interface CustomElementMixinDeclaration
   extends MixinDeclaration,
     CustomElement {
-  members?: Array<
-  | ClassMethod
-  | /** @discriminator attribute */
-    (
-       CustomElementField
-     | ClassField
-    )
-  >;
+  members?: Array<CustomElementClassMember>;
 }
 
 export interface VariableDeclaration extends PropertyLike {

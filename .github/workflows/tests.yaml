@@ -15,7 +15,6 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npx patch-package
       - run: npm run build
       - name: Check schema.json is up-to-date
         run: git diff --exit-code
