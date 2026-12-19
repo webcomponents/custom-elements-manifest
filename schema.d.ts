@@ -163,9 +163,7 @@ type ClassLikeDeclaration = ClassDeclaration | CustomElementDeclaration;
 /**
  * @discriminator customElement
  */
-type MixinLikeDeclaration =
-  | MixinDeclaration
-  | CustomElementMixinDeclaration;
+type MixinLikeDeclaration = MixinDeclaration | CustomElementMixinDeclaration;
 
 /**
  * @discriminator kind
