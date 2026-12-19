@@ -571,11 +571,6 @@ export interface ClassDeclaration extends ClassLike {
 
 export type ClassMember = ClassField | ClassMethod;
 
-/**
- * The `kind` of both field types is `"field"`, so they cannot be
- * discriminated; a plain `anyOf` here means that any invalid field
- * (for example a non-string `attribute`) fails against every branch.
- */
 type CustomElementFieldMember = CustomElementField | ClassField;
 
 /**
