@@ -158,12 +158,12 @@ export interface CustomElementExport {
 /**
  * @discriminator customElement
  */
-export type ClassLikeDeclaration = ClassDeclaration | CustomElementDeclaration;
+type ClassLikeDeclaration = ClassDeclaration | CustomElementDeclaration;
 
 /**
  * @discriminator customElement
  */
-export type MixinLikeDeclaration =
+type MixinLikeDeclaration =
   | MixinDeclaration
   | CustomElementMixinDeclaration;
 
@@ -576,12 +576,12 @@ export type ClassMember = ClassField | ClassMethod;
  * discriminated; a plain `anyOf` here means that any invalid field
  * (for example a non-string `attribute`) fails against every branch.
  */
-export type CustomElementFieldMember = CustomElementField | ClassField;
+type CustomElementFieldMember = CustomElementField | ClassField;
 
 /**
  * @discriminator kind
  */
-export type CustomElementClassMember = CustomElementFieldMember | ClassMethod;
+type CustomElementClassMember = CustomElementFieldMember | ClassMethod;
 
 /**
  * The common interface of variables, class fields, and function
